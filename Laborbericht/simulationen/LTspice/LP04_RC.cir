@@ -1,0 +1,9 @@
+LP04 Aufgabe 2 - RC-Tiefpass mit idealer Quelle, 10 Vss
+V1 Uin 0 AC 5
+R1 Uin Uout 1k
+C1 Uout 0 10n
+.ac dec 300 100 1Meg
+* Plot V(Uout)/V(Uin) und V(Uout)
+.meas AC A5k FIND mag(V(Uout)) AT=5k
+.meas AC phi5k FIND ph(V(Uout)/V(Uin)) AT=5k
+.end

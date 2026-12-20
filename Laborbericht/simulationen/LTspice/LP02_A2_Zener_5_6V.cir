@@ -1,0 +1,17 @@
+* LP02 2 - Zener limiter. DC model parameters from LP02, page 2.
+V1 Uin 0 0
+R1 Uin Uout 220
+C1 Uout 0 10n
+D1 0 Uout 1N750New
+R2 Uout 0 22k
+.model 1N750New D(Is=.88f Rs=.25 Cjo=175p M=.55 nbv=1.7 bv=5.6
++ Vj=.75 Isr=1.86n Nr=2 Ibv=20.245m Ibvl=1.96m Nbvl=15
++ Tbv1=-21.3u Vpk=4.7 mfg=OnSemi)
+.temp 27
+.options plotwinsize=0 numdgt=15
+.dc V1 1 10 1m
+.meas Umin FIND V(Uin) WHEN V(Uout)=4.5
+.meas dc PR1max MAX V(Uin,Uout)*I(R1)
+.meas dc PD1max MAX V(Uout)*(-I(D1))
+.meas dc PR2max MAX V(Uout)*I(R2)
+.end

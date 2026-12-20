@@ -1,0 +1,98 @@
+\section{LP01 -- Grundlagen-Simulation mit Falstad}
+
+\subsection{Aufgabe 1 -- Spannungsteiler}
+\subsubsection{Berechnung des unbelasteten Teilerzweigs}
+Für $R_1=\SI{1}{\kilo\ohm}$, $R_2=\SI{2}{\kilo\ohm}$ und $U=\SI{12}{\volt}$ ergibt sich
+\begin{equation}
+U_{L,\mathrm{leer}}=U\frac{R_2}{R_1+R_2}
+=\SI{12}{\volt}\frac{\SI{2}{\kilo\ohm}}{\SI{1}{\kilo\ohm}+\SI{2}{\kilo\ohm}}
+=\SI{8}{\volt}.
+\end{equation}
+Die vorhandene Falstad-Simulation zeigt am Ausgang \SI{8}{\volt}; siehe \cref{fig:LP01_A1_leer}.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=.75\textwidth]{bilder/LP01/LP01_Aufgabe_01_unbelastet.png}
+\caption{Falstad-Simulation des unbelasteten Spannungsteilers mit $R_1=\SI{1}{\kilo\ohm}$, $R_2=\SI{2}{\kilo\ohm}$ und $U=\SI{12}{\volt}$.}
+\label{fig:LP01_A1_leer}
+\end{figure}
+
+\subsubsection{Belasteter Spannungsteiler}
+Mit $R_L=3R_1=\SI{3}{\kilo\ohm}$ beträgt der Ersatzwiderstand aus $R_2\parallel R_L$
+\begin{equation}
+R_{23}=\frac{R_2R_L}{R_2+R_L}=\SI{1.2}{\kilo\ohm}.
+\end{equation}
+Damit folgt
+\begin{equation}
+U_{L}=U\frac{R_{23}}{R_1+R_{23}}\approx\SI{6.545}{\volt}\approx\SI{6.55}{\volt}.
+\end{equation}
+Der Screenshot bestätigt \SI{6.546}{\volt}; siehe \cref{fig:LP01_A1_belastet}.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=.75\textwidth]{bilder/LP01/LP01_Aufgabe_01_belastet.png}
+\caption{Falstad-Simulation des Spannungsteilers mit angeschlossener Last $R_L=\SI{3}{\kilo\ohm}$.}
+\label{fig:LP01_A1_belastet}
+\end{figure}
+
+Die Belastung zieht den Ausgang daher um etwa \SI{1.455}{\volt} gegenüber dem Leerlauf herunter.
+
+\subsubsection{Leistungsanpassung}
+Als Innenwiderstand der Ersatzquelle ergibt sich
+\begin{equation}
+R_i=R_1\parallel R_2=\frac{R_1R_2}{R_1+R_2}=\SI{666.7}{\ohm},
+\qquad U_0=\SI{8}{\volt}.
+\end{equation}
+Bei $R_L=R_i$ liegt Leistungsanpassung vor. Die maximal abgebbare Leistung ist
+\begin{equation}
+P_{L,\max}=\frac{U_0^2}{4R_i}=\SI{24}{\milli\watt},
+\label{eq:LP01_Pmax}
+\end{equation}
+mit einer Lastspannung von $U_L=U_0/2=\SI{4}{\volt}$.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=.75\textwidth]{bilder/LP01/LP01_Aufgabe_01_nullausgang.png}
+\caption{Zusätzliche Falstad-Darstellung mit angezeigter Knotenspannung $\SI{0}{\volt}$; die Zuordnung zum geforderten Ersatzschaltbild ist noch zu prüfen.}
+\label{fig:LP01_A1_ungeprueft}
+\end{figure}
+\TODO{Falstad-Screenshot mit verstellbarer Last und Leistungsplot ergänzen.}
+\TODO{Falstad-Screenshot der Ersatzspannungsquelle mit $R_i=\SI{666.7}{\ohm}$ ergänzen.}
+
+\subsection{Aufgabe 2 -- Hochohmiger Spannungsteiler}
+Für $R_1=\SI{1}{\mega\ohm}$ und $R_2=\SI{2}{\mega\ohm}$ ist die Quellenersatzspannung $U_0=\SI{8}{\volt}$ und der Innenwiderstand $R_i=R_1\parallel R_2=\SI{0.667}{\mega\ohm}$.
+
+Die Parallelschaltung eines Messgerätes mit $R_V$ belastet $R_2$. Für einen maximalen Fehler von $1\%$ darf die Ausgangsspannung höchstens um $1\%$ gegenüber $\SI{8}{\volt}$ sinken:
+\begin{equation}
+\frac{R_{2V}}{R_1+R_{2V}} \ge 0.99\frac{R_2}{R_1+R_2},
+\qquad R_{2V}=\frac{R_2R_V}{R_2+R_V}.
+\end{equation}
+Die Auswertung ergibt einen erforderlichen Mindestinnenwiderstand von etwa $\SI{66}{\mega\ohm}$.
+
+\TODO{Screenshot des virtuellen Spannungsmessgerätes am hochohmigen Spannungsteiler ergänzen.}
+
+\subsection{Aufgabe 3 -- RC-Tiefpass}
+Mit $R=\SI{1}{\kilo\ohm}$ und $C=\SI{100}{\nano\farad}$ gilt
+\begin{equation}
+\tau=RC=\SI{100}{\micro\second},
+\qquad f_g=\frac{1}{2\pi RC}=\SI{1.592}{\kilo\hertz}.
+\end{equation}
+Für eine Rechteckquelle sollten Lade- und Entladezeit jeweils mindestens etwa fünf Zeitkonstanten erhalten. Damit ergibt sich eine Periodendauer von
+\begin{equation}
+T=2\cdot5\tau=\SI{1}{\milli\second}.
+\end{equation}
+\TODO{Falstad-Plot für vollständiges Laden und Entladen über jeweils fünf Zeitkonstanten ergänzen.}
+\TODO{Falstad-Plot bei veränderter Spannung ergänzen.}
+\TODO{Analog-Filter-Applet mit ausgelesener Grenzfrequenz ergänzen.}
+
+\subsection{Aufgabe 4 -- RC-Glied mit Spannungsteiler}
+Für $R_1=\SI{1}{\kilo\ohm}$ und $R_2=\SI{500}{\ohm}$ gilt
+\begin{equation}
+R_i=R_1\parallel R_2=\SI{333.3}{\ohm},\qquad U_0=12\frac{R_2}{R_1+R_2}=\SI{4}{\volt},
+\end{equation}
+\begin{equation}
+\tau=R_iC=\SI{333.3}{\micro\second},\qquad T=10\tau=\SI{3.33}{\milli\second}.
+\end{equation}
+Die Ersatzschaltung enthält denselben Kondensator wie die ursprüngliche Schaltung und muss daher das gleiche Ladeverhalten zeigen.
+\TODO{Falstad-Screenshots der ursprünglichen und der Ersatzschaltung gegenüberstellen.}
+\TODO{Belastetes Lade-/Entladeverhalten mit zehn Zeitkonstanten ergänzen.}

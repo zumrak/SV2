@@ -1,0 +1,6 @@
+* LP02 1.1 - DC operating point, same topology as LP02_A1_DC.asc
+V1 Uin 0 12
+R1 Uin VL 22
+L1 VL 0 100m Rser=0
+.op
+.end

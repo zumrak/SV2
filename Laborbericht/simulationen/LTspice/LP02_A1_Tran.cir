@@ -1,0 +1,9 @@
+* LP02 1.2-1.6 - 1 us ramp from zero, total duration 5*L/R
+V1 Uin 0 PWL(0 0 1u 12)
+R1 Uin VL 22
+L1 VL 0 100m Rser=0
+.options plotwinsize=0 numdgt=15
+.tran 0 22.727273m 0 1u
+.meas tran Imax MAX I(L1)
+.meas tran t632 WHEN I(L1)=0.344793032 RISE=1
+.end

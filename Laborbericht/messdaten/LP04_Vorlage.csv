@@ -1,0 +1,13 @@
+Filter;Zweck;f_soll_Hz;f_ist_Hz;Uein_ss_V;Uaus_ss_V;dt_aus_minus_ein_us;Datei;Bemerkung
+RC;fg/10;1591.549431;;;;;;Bild
+RC;fg/2;7957.747155;;;;;;
+RC;fg;15915.49431;;;;;;
+RC;5fg;79577.47155;;;;;;
+RC;10fg;159154.9431;;;;;;Bild
+RC;Vergleich;5000;;;;;;
+RL;Reihe;1000;;;;;;Bild
+RL;Reihe;5000;;;;;;
+RL;Reihe;10000;;;;;;
+RL;Reihe;50000;;;;;;
+RL;Reihe;100000;;;;;;Bild
+RL;optional;75000;;;;;;

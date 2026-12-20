@@ -1,0 +1,9 @@
+LP04 Aufgabe 3 - RL-Hochpass mit idealer Quelle, 10 Vss
+V1 Uin 0 AC 5
+R1 Uin Uout 10
+L1 Uout 0 200u Rser=0
+.ac dec 300 100 1Meg
+* Plot V(Uout)/V(Uin) und V(Uout)
+.meas AC A75k FIND mag(V(Uout)) AT=75k
+.meas AC phi75k FIND ph(V(Uout)/V(Uin)) AT=75k
+.end

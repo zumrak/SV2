@@ -1,0 +1,214 @@
+% Die Bildkennungen entsprechen dem Verzeichnis in anhang/LP03_Praxis.md.
+\newcommand{\OsziPaar}[4]{%
+  \begin{subfigure}[t]{.49\linewidth}
+    \includegraphics[width=\linewidth]{bilder/LP03/LP03_#1.jpeg}
+    \caption{#2}
+  \end{subfigure}\hfill%
+  \begin{subfigure}[t]{.49\linewidth}
+    \includegraphics[width=\linewidth]{bilder/LP03/LP03_#3.jpeg}
+    \caption{#4}
+  \end{subfigure}\par
+}
+\newcommand{\RigolHandbuch}{\href{https://www.rigol.com/dam/global/downloads/brochures/en/user-manual/oscilloscopes/DHO900_UserGuide_EN.pdf}{RIGOL, \emph{DHO900 User Guide}}}
+\section{LP03 -- Messungen am Rigol DHO924S}
+
+\subsection{Aufgabe 1 -- Tastkopfkompensation}
+\subsubsection*{1.1 bis 1.3 \quad Einstellung am Kalibrierausgang}
+Am DHO924S wählt die Kanaltaste den Eingang aus. \textsc{Auto} sucht eine passende Darstellung, \textsc{Horizontal Scale} verändert die Zeitbasis. Im Triggermenü lassen sich Quelle und Flanke wählen, am Regler \textsc{Level} die Schwelle.\footnote{\RigolHandbuch, Abschnitte 4.4 und 8.}
+
+Für den Abgleich müssen Tastkopf und Kanalmenü jeweils auf den Faktor 10 eingestellt sein. Die Sonde wird am Kalibrierrechteck so abgeglichen, dass der obere Pegel nach der Flanke weder ansteigt noch abfällt. Die Ursache dafür ergibt sich aus dem Ersatzschaltbild in Aufgabe~6.
+
+\subsubsection*{1.4 \quad Auswertung der Rechtecksignale}
+\begin{figure}[H]
+\centering
+\OsziPaar{01a_Rechteck_CH1}{CH1 allein bei \SI{500}{\milli\volt} pro Teilstrich.}
+         {01b_Ueberlagerung}{Überlagerung bei \SI{500}{\milli\volt} auf CH1 und \SI{50}{\milli\volt} auf CH2 je Teilstrich.}
+\medskip
+\OsziPaar{01c_Kanaele_1490mV}{Getrennte Spuren, Trigger auf CH1 bei \SI{1.49}{\volt}.}
+         {01d_Kanaele_1000mV}{Gleiche Einteilung, Trigger auf CH1 bei \SI{1.00}{\volt}.}
+\caption{Rechtecksignale bei \SI{200}{\micro\second} pro Teilstrich. CH1 ist gelb, CH2 türkis.}
+\label{fig:lp03-abgleich}
+\end{figure}
+
+In \cref{fig:lp03-abgleich} sind die Plateaus weitgehend waagerecht. Bei dieser Zeitbasis ist weder eine deutliche Rundung noch ein ausgeprägtes Überschwingen erkennbar. Ein genauer Flankenabgleich lässt sich daraus nur eingeschränkt beurteilen.
+
+Auffällig ist die Skalierung. In den beiden unteren Bildern nimmt jede Spur etwa drei Kästchen ein. Bei \SI{1}{\volt} je Kästchen entspricht das auf CH1 etwa \SI{3}{\volt}, bei \SI{100}{\milli\volt} auf CH2 nur \SI{0.3}{\volt}. Am selben Ausgang wäre die gleiche Spannung zu erwarten. Eine Abweichung zwischen Sondenfaktor und Kanaleinstellung könnte den Faktor zehn erklären.
+
+\TODO{Einstellungen beider Sonden und Kanäle prüfen und den Abgleich bei gleicher Spannungsanzeige dokumentieren.}
+
+\clearpage
+\subsection{Aufgabe 2 -- Kanäle und Trigger}
+\subsubsection*{2.1 bis 2.4 \quad Darstellung der beiden Kanäle}
+Das erste Bild in \cref{fig:lp03-trigger} zeigt fünf Perioden auf zehn Kästchen. Die Positionen und die Skala von CH1 stimmen mit der Vorgabe überein. Für CH2 sind \SI{100}{\milli\volt} statt \SI{1}{\volt} pro Kästchen eingestellt.
+
+\begin{figure}[H]
+\centering
+\OsziPaar{02a_Kanaele_fuenf_Perioden}{CH1 unten bei \SI{2}{\volt} je Kästchen, Trigger auf CH1 bei \SI{1.60}{\volt}.}
+         {02d_Trigger_CH2_ohne_Rechteck}{Nur CH1 zeigt ein Rechteck. Trigger auf CH2 bei \SI{4}{\milli\volt}, Aufnahme gestoppt.}
+\medskip
+\OsziPaar{02b_Stop_1000mV}{Gestoppte Anzeige mit beiden Signalen, Trigger auf CH1 bei \SI{1.00}{\volt}.}
+         {02c_Stop_3160mV}{CH1-Trigger bei \SI{3.16}{\volt}, vertikale Position von CH2 bei \SI{0}{\volt}.}
+\caption{Verschiedene Trigger- und Kanaleinstellungen bei \SI{500}{\micro\second} pro Kästchen.}
+\label{fig:lp03-trigger}
+\end{figure}
+
+\subsubsection*{2.5 und 2.6 \quad Quelle und Triggerpegel}
+In Bild~(b) fehlt an der gewählten Triggerquelle die periodische Flanke. Im laufenden Auto-Modus würden dann erzwungene Aufnahmen zu wechselnden Zeitpunkten beginnen. Das Rechteck kann dadurch wandern. Ein steigender Flankentrigger auf CH1 bei etwa \SI{1.5}{\volt} würde das Bild stabilisieren.
+
+Bei \SI{4}{\volt} läge die Schwelle oberhalb des abgelesenen High-Pegels von etwa \SI{3}{\volt}. Im Modus Normal bliebe die nächste Erfassung aus. Bild~(d) dokumentiert einen anderen Pegel. Die \SI{4}{\milli\volt} aus Bild~(b) sind ebenfalls keine Einstellung von \SI{4}{\volt}.
+
+\subsubsection*{2.7 und 2.8 \quad Einzelaufnahme und vertikale Position}
+Bei \textsc{Single} ist nach dem Absenken der Schwelle genau eine Aufnahme zu erwarten. Danach bleibt das Bild auch beim Abklemmen stehen. \textsc{Run/Stop} startet die fortlaufende Erfassung wieder. Die gestoppten Bilder zeigen den Modus A (Auto) und belegen keinen Single-Ablauf. Ein Druck auf \textsc{Vertical Position} setzt die Position des aktiven Kanals auf null und erhält die Skalierung.\footnote{\RigolHandbuch, S.~22 und 64.}
+
+\TODO{Sollbild und Plot nach Wechsel zur signalführenden Quelle ergänzen. Beobachtungen zu Abklemmen, Pegel, Single und Positionsknopf nachtragen.}
+
+\clearpage
+\subsection{Aufgabe 3 -- Messung mit den Cursorn}
+\subsubsection*{3.1 \quad Abschätzung am Raster}
+In \cref{fig:lp03-trigger}\,(a) liegen auf CH2 rund drei Kästchen zwischen den beiden Pegeln. Das ergibt auf der angezeigten Skala etwa \SI{300}{\milli\volt} Spitze zu Spitze. Zwei Kästchen zwischen steigenden Flanken entsprechen
+$T\approx 2\cdot\SI{500}{\micro\second}=\SI{1}{\milli\second}$.
+
+\subsubsection*{3.2 \quad Spitzen-Spitzen-Spannung auf CH2}
+\begin{figure}[H]
+\centering
+\OsziPaar{03a_Cursor_CH2_Auto}{Auto, $Y_A=\SI{303.1}{\milli\volt}$ und $Y_B=\SI{-12.5}{\milli\volt}$.}
+         {03b_Cursor_CH2_Stop}{Stop, $Y_A=\SI{300}{\milli\volt}$ und $Y_B=\SI{-18.75}{\milli\volt}$.}
+\caption{Pegelcursor auf CH2 bei \SI{200}{\milli\volt} pro Kästchen. Der untere Cursor liegt jeweils etwas unterhalb des unteren Plateaus.}
+\label{fig:lp03-cursor-y}
+\end{figure}
+
+Die Geräteanzeigen in \cref{fig:lp03-cursor-y} ergeben mit $U_\mathrm{SS}=|Y_B-Y_A|$ die Beträge \SI{315.6}{\milli\volt} und \SI{318.7}{\milli\volt}. Das negative Vorzeichen von $\Delta Y$ folgt aus der Cursorreihenfolge. Beide Werte liegen nahe der Rasterablesung. Die frühere Angabe von \SI{375}{\milli\volt} ist in den Bildern nicht belegt. Wegen des Größenunterschieds zu CH1 bleibt die tatsächliche Spannung am Kalibrierausgang offen.
+
+\subsubsection*{3.3 \quad Periodendauer auf CH1}
+\begin{figure}[H]
+\centering
+\includegraphics[width=.67\linewidth]{bilder/LP03/LP03_03c_Periode_CH1.jpeg}
+\caption{X-Cursor auf zwei benachbarten steigenden Flanken von CH1. Die Zeitbasis beträgt \SI{1}{\milli\second} pro Kästchen.}
+\label{fig:lp03-cursor-x}
+\end{figure}
+
+Aus \cref{fig:lp03-cursor-x} folgt $T=(-1{,}12+2{,}12)\,\si{\milli\second}=\SI{1}{\milli\second}$ und damit $f=1/T=\SI{1}{\kilo\hertz}$. Das bestätigt die Rasterabschätzung. Die \SI{870}{\micro\second} in den CH2-Bildern überbrücken keine ganze Periode. Für \SI{1.02}{\milli\second} fehlt ein Beleg.
+
+\TODO{CH2 nach Prüfung des Faktors erneut messen. CH1 mit nur einer sichtbaren Periode bei etwa \SI{100}{\micro\second} je Kästchen speichern.}
+
+\clearpage
+\subsection{Aufgabe 4 -- Strombegrenzung am Labornetzteil}
+\subsubsection*{4.1 \quad Spannungs- und Stromvorgaben}
+Für den Widerstand $R=\SI{47}{\ohm}$ ergeben sich zwei unterschiedliche Betriebsfälle. Ohne Strombegrenzung würden bei \SI{10}{\volt} etwa
+\[
+  I=\frac{\SI{10}{\volt}}{R}=\SI{212.77}{\milli\ampere},
+  \qquad P=\frac{(\SI{10}{\volt})^2}{R}\approx\SI{2.13}{\watt}
+\]
+auftreten. Das wäre mehr als das Dreifache der zulässigen \SI{0.6}{\watt}.
+
+\subsubsection*{4.2 \quad Betrieb mit Strombegrenzung}
+Bei einer Spannungsvorgabe von \SI{10}{\volt} und einer Strombegrenzung von \SI{10}{\milli\ampere} sollte das Netzteil in die Stromregelung wechseln. Die erwartete Klemmenspannung beträgt dann $U_R=RI=\SI{0.47}{\volt}$. Mit $P_R=U_R I=\SI{4.7}{\milli\watt}$ ist nur eine geringe Erwärmung zu erwarten.
+
+\subsubsection*{4.3 \quad Belastungsgrenze und tatsächlicher Arbeitspunkt}
+Für die Bauform 0207 liefert die im Aufgabenblatt genannte Nennleistung die rechnerischen Grenzen
+\begin{equation}
+ I_\mathrm{max}=\sqrt{\frac{P_\mathrm{max}}{R}}\approx\SI{113}{\milli\ampere},
+ \qquad U_\mathrm{max}=\sqrt{P_\mathrm{max}R}\approx\SI{5.31}{\volt}.
+ \label{eq:lp03-grenze}
+\end{equation}
+Die Erwärmung hängt auch von der Einschaltdauer und der Wärmeabfuhr ab. Der tatsächliche Arbeitspunkt lässt sich daher aus \cref{eq:lp03-grenze} allein nicht ableiten.
+
+\TODO{Anzeigewerte bei \SI{10}{\milli\ampere} und beim Erwärmen sowie Beobachtung ergänzen. $P_\mathrm{mess}=U_\mathrm{mess}I_\mathrm{mess}$ mit \SI{0.6}{\watt} vergleichen.}
+
+\subsection{Aufgabe 5 -- Sinusgenerator und RC-Reihenschaltung}
+\subsubsection*{5.1 \quad Generatorvorgabe und Einzelaufnahmen}
+Im Generatorfeld von \cref{fig:lp03-sinus} stehen \SI{6.00}{\volt} und \SI{2.500}{\kilo\hertz}. Die Vorgabe von \SI{6}{\volt} Spitze zu Spitze bei \SI{2.5}{\kilo\hertz} entspricht einer Amplitude von \SI{3}{\volt} und einer Periodendauer von \SI{400}{\micro\second}.
+
+\begin{figure}[H]
+\centering
+\OsziPaar{05a_Sinus_CH1}{CH1, $\Delta t=\SI{406}{\micro\second}$, \SI{2.463}{\kilo\hertz} und $|\Delta Y|=\SI{237.5}{\milli\volt}$.}
+         {05b_Sinus_CH2}{CH2, $\Delta t=\SI{400}{\micro\second}$, \SI{2.5}{\kilo\hertz} und $|\Delta Y|=\SI{89.84}{\milli\volt}$.}
+\caption{Einzeln eingeblendete Sinussignale bei \SI{50}{\milli\volt} und \SI{200}{\micro\second} je Kästchen. Die Lage der Tastspitzen ist unbekannt.}
+\label{fig:lp03-sinus}
+\end{figure}
+
+Die Perioden stimmen bis auf \SI{6}{\micro\second} mit der Vorgabe überein. Das kann bereits durch die Platzierung der Cursor entstehen. Die eingestellten \SI{6}{\volt} Spitze zu Spitze sind an den Generatorklemmen noch durch eine eigene Messung zu prüfen.
+
+\clearpage
+\subsubsection*{5.2 \quad Messpunkte an Widerstand und Kondensator}
+\Cref{fig:lp03-knoten} zeigt die Reihenschaltung aus dem Aufgabenblatt mit den beiden \SI{100}{\ohm}-Widerständen. Bei gemeinsamem Massebezug dürfen sämtliche Masseklemmen nur an den Generatorrückleiter G. Eine Masseklemme an D würde den unteren Widerstand überbrücken. Masseklemmen an B und D würden zusätzlich den Kondensator kurzschließen.\footnote{\RigolHandbuch, Abschnitt 1.1. Siehe auch \href{https://www.tek.com/en/support/faqs/how-can-i-make-differential-measurement-passive-probes}{Tektronix, \emph{Differential measurement with passive probes}}.}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small,line width=.65pt]
+  \draw (0,0) node[left]{G} -- (0,.8) (0,1.6) -- (0,2.4)
+    node[left]{E} -- (1.3,2.4) (2.6,2.4) -- (5,2.4) -- (5,2.15)
+    (5,1.35) -- (5,.8) (5,.62) -- (5,0) -- (2.6,0)
+    (1.3,0)--(0,0);
+  \draw (0,1.2) circle (.4) node{$\sim$};
+  \draw (1.3,2.17) rectangle (2.6,2.63) (1.3,-.23) rectangle (2.6,.23);
+  \node at (1.95,2.4){\SI{100}{\ohm}};
+  \node at (1.95,0){\SI{100}{\ohm}};
+  \draw (4.8,1.35) rectangle (5.2,2.15);
+  \node[left] at (4.7,1.75){$R_2=\SI{1}{\kilo\ohm}$};
+  \draw (4.65,.8)--(5.35,.8) (4.65,.62)--(5.35,.62);
+  \node[left] at (4.6,.71){$C_1=\SI{100}{\nano\farad}$};
+  \fill (0,0) circle (.055) (0,2.4) circle (.055);
+  \foreach \h/\k/\n in {2.4/A/1,1.1/B/2,0/D/3}{
+    \fill (5,\h) circle (.055);
+    \node[anchor=west] at (5.35,\h){\k\quad CH\n{} gegen G};
+  }
+\end{tikzpicture}
+\caption{Vorgeschlagene Zuordnung bei drei passiven Tastköpfen. Die Messpunkte A, B und D haben jeweils einen eigenen Spannungsverlauf gegen G.}
+\label{fig:lp03-knoten}
+\end{figure}
+
+Eine einzelne passive Sonde erfasst nur einen Knoten gegen G. Für die geforderten Einzelmessungen eignet sich eine echte Differenzsonde nacheinander an A/B und B/D. Für die gleichzeitige Messung mit drei passiven Sonden gilt
+\begin{equation}
+  u_{R2}=u_A-u_B=\mathrm{CH1}-\mathrm{CH2},\qquad
+  u_{C1}=u_B-u_D=\mathrm{CH2}-\mathrm{CH3}.
+  \label{eq:lp03-diff}
+\end{equation}
+
+\subsubsection*{5.3 \quad Gleichzeitig erfasste Signale und Phasenlage}
+\begin{figure}[H]
+\centering
+\includegraphics[width=.73\linewidth]{bilder/LP03/LP03_05c_Differenz.jpeg}
+\caption{Links die beiden Eingangskanäle des Oszilloskops, rechts deren Differenz in Volt. Die Mathematikspur wechselt das Vorzeichen.}
+\label{fig:lp03-sinus-gemeinsam}
+\end{figure}
+
+In \cref{fig:lp03-sinus-gemeinsam} erreicht CH2 sein Maximum etwa 28 Bildpunkte vor CH1 bei rund 99 Bildpunkten pro Periode. Das entspricht ungefähr $360^\circ\cdot28/99\approx102^\circ$ bzw. \SI{113}{\micro\second}. Diese Schätzung betrifft die Rohkanäle. Die Messpunkte aus \cref{eq:lp03-diff} sind für diese Aufnahme nicht belegt.
+
+\TODO{Generator und Einzelmessungen mit Anschlussbelegung dokumentieren. Beide Bauteilspannungen gleichzeitig erfassen und ihren Zeitversatz ablesen.}
+
+\clearpage
+\subsubsection*{5.4 und 5.5 \quad Sollwerte und momentane Verlustleistung}
+Für die Rechnung liegen die vorgegebenen \SI{6}{\volt} Spitze zu Spitze an E gegen G an. Beide \SI{100}{\ohm}-Widerstände tragen zum Gesamtwiderstand $R_\Sigma=\SI{1200}{\ohm}$ bei. Bei \SI{2.5}{\kilo\hertz} ergibt sich im eingeschwungenen Zustand
+\begin{align}
+  X_C&=\frac{1}{2\pi f C_1}\approx\SI{636.62}{\ohm},
+  &\hat I&=\frac{\SI{3}{\volt}}{\sqrt{R_\Sigma^2+X_C^2}}\approx\SI{2.208}{\milli\ampere},\notag\\
+  U_{R2,\mathrm{SS}}&=2\hat I R_2\approx\SI{4.417}{\volt},
+  &U_{C1,\mathrm{SS}}&=2\hat I X_C\approx\SI{2.812}{\volt}.
+  \label{eq:lp03-amplituden}
+\end{align}
+Die angezeigten Spannungen in \cref{fig:lp03-sinus} sind deutlich kleiner als die Sollwerte aus \cref{eq:lp03-amplituden}. Selbst eine pauschale Korrektur um den Faktor zehn würde den Unterschied nicht erklären.
+
+Die Spannung am Widerstand ist phasengleich mit dem Strom, die Kondensatorspannung folgt eine Viertelperiode später. Daher sollte $u_{R2}$ der Spannung $u_{C1}$ um \SI{100}{\micro\second} voreilen. Für gleichgerichtete Nulldurchgänge gilt
+\[
+  \varphi_{R-C}=360^\circ\frac{t_C-t_R}{T},
+  \qquad \frac{360^\circ}{T}=\SI{0.9}{\degree\per\micro\second}.
+\]
+Mit der vorgeschlagenen Zuordnung aus \cref{eq:lp03-diff} folgt für den Mathekanal
+\begin{equation}
+  p_{R2}(t)=\frac{(\mathrm{CH1}(t)-\mathrm{CH2}(t))^2}{\SI{1000}{\ohm}},
+  \qquad \hat p_{R2}=R_2\hat I^2\approx\SI{4.88}{\milli\watt}.
+  \label{eq:lp03-leistung}
+\end{equation}
+Der Sollverlauf nach \cref{eq:lp03-leistung} bleibt positiv oder null. Er hat die doppelte Frequenz von \SI{5}{\kilo\hertz} und einen Mittelwert von \SI{2.44}{\milli\watt}. Die Differenz in \cref{fig:lp03-sinus-gemeinsam} allein ergibt noch keine Leistung.
+
+\TODO{Leistungsplot mit dokumentierter Skalierung aufnehmen. Maximum und Mittelwert mit der Rechnung vergleichen.}
+
+\subsection{Aufgabe 6 -- Ersatzschaltbild des Tastkopfs}
+\subsubsection*{6.1 \quad Einfluss der einstellbaren Kapazität}
+Im Ersatzschaltbild liegen $R_p\parallel C_p$ und $R_s\parallel C_s$ in Reihe. Bei Gleichspannung ergibt sich $U_s/U_\mathrm{ein}=R_s/(R_p+R_s)=1/10$ aus $R_p=\SI{9}{\mega\ohm}$ und $R_s=\SI{1}{\mega\ohm}$. Für hohe Frequenzen bestimmt dagegen $C_p/(C_p+C_s)$ das Teilungsverhältnis.
+
+Bei zu kleinem $C_p$ werden die schnellen Signalanteile stärker abgeschwächt. Die Flanke erscheint gerundet (Unterkompensation). Bei zu großem $C_p$ eilt die Flanke über den Endwert hinaus (Überkompensation). Bei gleichen Zeitkonstanten bleibt das Teilungsverhältnis unabhängig von der Frequenz.
+
+\subsubsection*{6.2 \quad Abgleich für die Werte im Aufgabenblatt}
+Aus $R_pC_p=R_sC_s$ folgt $C_p=C_s/9=\SI{5}{\nano\farad}$. Auf Seite~7 von LP03 steht ausdrücklich $C_s=\SI{45}{\nano\farad}$. Für den realen Analogeingang der DHO900-Serie gibt RIGOL dagegen $(15\pm3)\,\si{\pico\farad}$ an.\footnote{\href{https://ow-cn.rigol.com/dam/global/downloads/brochures/en/data-sheet/oscilloscopes/DHO900_DataSheet.pdf}{RIGOL, \emph{DHO900 Data Sheet}}, S.~7, Tabelle zum analogen Vertikalsystem.} Die Rechnung gilt somit für das vorgegebene Modell.

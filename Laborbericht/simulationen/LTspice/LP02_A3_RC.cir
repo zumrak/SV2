@@ -1,0 +1,7 @@
+* LP02 3 - low-pass filter, AC amplitude 1 V
+V1 Uin 0 AC 1
+R1 Uin Out 1k
+C1 Out 0 100n
+.ac dec 500 10 1Meg
+.meas ac fg WHEN mag(V(Out))=0.707106781 FALL=1
+.end

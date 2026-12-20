@@ -1,0 +1,15 @@
+LTspice 26.2.1 for MacOS
+Circuit: /Users/zumra/Documents/SV2/LP04_Aufgabe2_RC_Tiefpass.net
+Start Time: Thu Dec 17 14:51:40 2026
+solver = Normal
+Maximum thread count: 10
+tnom = 27
+temp = 27
+method = trap
+.OP point found by inspection.
+.OP point found by inspection.
+
+Files loaded:
+/Users/zumra/Documents/SV2/LP04_Aufgabe2_RC_Tiefpass.net
+
+Total elapsed time: 0.114 seconds.

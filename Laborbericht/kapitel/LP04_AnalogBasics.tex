@@ -1,0 +1,255 @@
+\section{LP04 -- Einfache Filter}
+
+\subsection{Aufgabe 1 -- Entprellen eines Tasters}
+\subsubsection*{1.1 Schaltvorgänge am Taster und am Mikrocontrollereingang}
+
+Beim Drücken verbindet der Taster den Knoten A mit Masse. Die Spannung am
+Eingang B des Mikrocontrollers kann sich dagegen nur so schnell ändern,
+wie sich der Kondensator über die Widerstände umlädt. \Cref{fig:lp04_taster}
+zeigt beide Messpunkte.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,line width=.75pt,font=\small]
+  \draw (0,3.8) node[above] {$+\SI{5}{\volt}$} -- (0,3.4)
+    (-.14,3.4) rectangle (.14,2.52)
+    (.14,2.96) node[right] {$R_\mathrm{PU}=\SI{10}{\kilo\ohm}$}
+    (0,2.52) -- (0,1.44);
+  \draw (0,2) node[left] {A (CH1)} -- (1.3,2)
+    (1.3,1.86) rectangle (2.5,2.14)
+    (1.9,1.86) node[below] {$R_\mathrm{V}=\SI{4.7}{\kilo\ohm}$}
+    (2.5,2) -- (7.2,2) node[right] {B (CH2)};
+  \draw (0,1.38) circle (.06) (0,.58) circle (.06)
+    (0,.64) -- (-.46,1.3) node[left] {SW} (0,.52) -- (0,0) -- (5.9,0);
+  \draw (3.4,2) -- (3.4,1.12) (3,1.12) -- (3.8,1.12)
+    (3,.92) -- (3.8,.92) (3.4,.92) -- (3.4,0)
+    (3.8,1.02) node[right] {$\SI{220}{\nano\farad}$};
+  \draw (5.9,2) -- (5.9,1.5) (5.76,1.5) rectangle (6.04,.54)
+    (6.04,1.02) node[right] {$R_\mathrm{PD}=\SI{47}{\kilo\ohm}$}
+    (5.9,.54) -- (5.9,0);
+  \draw (3.4,0) -- (3.4,-.23) (3.08,-.23) -- (3.72,-.23)
+    (3.2,-.33) -- (3.6,-.33) (3.3,-.43) -- (3.5,-.43);
+  \foreach \x/\y in {0/2,3.4/2,5.9/2,3.4/0} \fill (\x,\y) circle (.055);
+\end{tikzpicture}
+\caption{Taster mit Pull-up, Vorwiderstand und belastetem RC-Glied.
+Eigene Darstellung nach LP04, S.~1. Beide Kanäle beziehen sich auf dieselbe Masse.}
+\label{fig:lp04_taster}
+\end{figure}
+
+Bei offenem Schalter fließt im stationären Zustand ein Strom von
+$\SI{5}{\volt}/\SI{61.7}{\kilo\ohm}\approx\SI{81.0}{\micro\ampere}$.
+Damit liegen an A etwa \SI{4.190}{\volt} und an B nur \SI{3.809}{\volt} an.
+Bei dauerhaft geschlossenem Schalter gehen beide Spannungen auf null zurück.
+
+Für den Widerstand aus Sicht des Kondensators wird die ideale Spannungsquelle
+kurzgeschlossen gedacht. Je nach Schalterstellung ergeben sich mit
+$C=\SI{220}{\nano\farad}$ zwei unterschiedliche Zeitkonstanten.
+\begin{equation}
+\begin{aligned}
+\tau_\mathrm{drücken}&=(R_\mathrm{V}\parallel R_\mathrm{PD})\,C
+=\SI{0.940}{\milli\second},\\
+\tau_\mathrm{lösen}&=\bigl((R_\mathrm{PU}+R_\mathrm{V})\parallel R_\mathrm{PD}\bigr)C
+\approx\SI{2.464}{\milli\second}.
+\end{aligned}
+\label{eq:lp04_schalter}
+\end{equation}
+Nach \cref{eq:lp04_schalter} dauert das Aufladen beim Loslassen etwa
+\num{2.62}-mal so lange wie das Entladen. Für jeweils fünf Zeitkonstanten
+werden damit rund \SI{12.32}{\milli\second} bzw. \SI{4.70}{\milli\second} benötigt.
+
+\TODO{Einschalten und Ausschalten mit CH1 und CH2 zeigen. Flankenzeiten,
+Pegel und sichtbare Kontaktwechsel aus den beiden Aufnahmen ablesen.}
+
+\subsubsection*{1.2 Wirkung des Filters}
+Ein kurzer Kontakt von \SI{100}{\micro\second} würde die Spannung an B nur
+um $1-\exp(-\num{0.100}/\num{0.940})\approx\SI{10.1}{\percent}$ des
+vollen Hubs senken. Ob das Signal eine Schaltschwelle mehrfach überquert,
+hängt von der Dauer der einzelnen Kontakte und den Eingangsschwellen ab.
+
+\TODO{Prellen vor und nach dem Filter beurteilen. Falls der Roll-Modus
+getestet wurde, dessen Darstellung mit der Einzelaufnahme vergleichen.}
+
+\clearpage
+\subsection{Aufgabe 2 -- RC-Tiefpass}
+\subsubsection*{2.1 Grenzfrequenz und Ausgangsspannung}
+Der Ausgang liegt parallel zu $C=\SI{10}{\nano\farad}$. Mit dem
+Serienwiderstand $R=\SI{1}{\kilo\ohm}$ folgt
+\begin{equation}
+\tau=RC=\SI{10}{\micro\second},\qquad
+f_\mathrm{g}=\frac{1}{2\pi RC}\approx\SI{15.915}{\kilo\hertz}.
+\label{eq:LP04_A2_fg}
+\end{equation}
+Der komplexe Spannungsteiler mit $Z_C=1/(\mathrm{j}\omega C)$ und
+$\omega=2\pi f$ liefert
+\begin{equation}
+\underline U_C=\underline U_\mathrm{ein}\,\frac{Z_C}{R+Z_C}
+=\frac{\underline U_\mathrm{ein}}{1+\mathrm{j}\omega RC},
+\qquad
+|H_C|=\frac{1}{\sqrt{1+(\omega RC)^2}},\quad
+\varphi_C=-\arctan(\omega RC).
+\label{eq:LP04_A2_Uc}
+\end{equation}
+Bei der Grenzfrequenz aus \cref{eq:LP04_A2_fg} sinkt die Amplitude
+auf $1/\sqrt{2}$ des Eingangswerts. Das Ausgangssignal läuft um
+\ang{45} nach.
+
+\subsubsection*{2.2 Vorbereitung und Messreihe}
+Für beide Filter löst das Python-Skript \texttt{LP04\_filter.py} das komplexe
+Knotengleichungssystem bei jeder vorgegebenen Frequenz. Die ideale Sinusquelle liefert
+\SI{10}{\volt} Spitze-Spitze, ihre Amplitude beträgt damit \SI{5}{\volt}.
+Die Simulation berücksichtigt weder Bauteiltoleranzen noch eine Belastung
+durch die Tastköpfe. \Cref{tab:lp04_rc} gibt die berechneten Zielwerte an.
+
+\begin{table}[H]
+\centering
+\caption{RC-Tiefpass in der Python-AC-Analyse. Die letzte Zeile ist der
+zusätzliche Vergleichspunkt der Hausaufgabe.}
+\label{tab:lp04_rc}
+\begin{tabular}{l S[table-format=3.3] S[table-format=1.4] S[table-format=1.3]
+S[table-format=1.3] S[table-format=-2.2]}
+\toprule
+Stufe & {$f/\si{\kilo\hertz}$} & {$|H_C|$} & {$\hat U_C/\si{\volt}$}
+& {$U_{C,\mathrm{ss}}/\si{\volt}$} & {$\varphi_C/\si{\degree}$}\\
+\midrule
+$f_\mathrm{g}/10$ & 1.592 & 0.9950 & 4.975 & 9.950 & -5.71\\
+$f_\mathrm{g}/2$  & 7.958 & 0.8944 & 4.472 & 8.944 & -26.57\\
+$f_\mathrm{g}$    & 15.915 & 0.7071 & 3.536 & 7.071 & -45.00\\
+$5f_\mathrm{g}$   & 79.577 & 0.1961 & 0.981 & 1.961 & -78.69\\
+$10f_\mathrm{g}$  & 159.155 & 0.0995 & 0.498 & 0.995 & -84.29\\
+\midrule
+Vergleich & 5.000 & 0.9540 & 4.770 & 9.540 & -17.44\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\TODO{Für alle sechs Frequenzen Eingangsspannung, Ausgangsamplitude und
+Phase ergänzen. Die Aufnahmen bei $f_\mathrm{g}/10$ und $10f_\mathrm{g}$ einfügen.}
+
+\subsubsection*{2.3 Hausaufgaben zum Messvergleich und zum Spannungsteiler}
+Bei \SI{5}{\kilo\hertz} ist $\omega RC=\num{0.31416}$. Aus
+\cref{eq:LP04_A2_Uc} ergeben sich
+$\hat U_C=\SI{5}{\volt}/\sqrt{1+\num{0.31416}^2}\approx\SI{4.770}{\volt}$
+und $\varphi_C\approx\ang{-17.44}$. Beide Werte stimmen auf die
+angegebenen Stellen mit der Knotenanalyse überein. Das entspricht einem
+zeitlichen Nachlauf von \SI{9.69}{\micro\second}.
+
+\TODO{Messabweichungen der gesamten Reihe bewerten und die Messung bei
+\SI{5}{\kilo\hertz} mit Rechnung und Simulation vergleichen.}
+
+\clearpage
+\subsection{Aufgabe 3 -- RL-Hochpass}
+\subsubsection*{3.1 Grenzfrequenz und Filtertyp}
+Bei diesem Aufbau liegt der Ausgang an der Spule mit
+$L=\SI{200}{\micro\henry}$. Der Serienwiderstand beträgt
+$R=\SI{10}{\ohm}$. An der Grenzfrequenz ist der Betrag des
+induktiven Blindwiderstands gleich dem ohmschen Widerstand.
+\begin{equation}
+\tau=\frac{L}{R}=\SI{20}{\micro\second},\qquad
+f_\mathrm{g}=\frac{R}{2\pi L}\approx\SI{7.958}{\kilo\hertz}.
+\label{eq:LP04_A3_fg}
+\end{equation}
+Für die komplexe Ausgangsspannung gilt
+\begin{equation}
+\underline U_L=\underline U_\mathrm{ein}
+\frac{\mathrm{j}\omega L}{R+\mathrm{j}\omega L},\qquad
+|H_L|=\frac{\omega L}{\sqrt{R^2+(\omega L)^2}},\quad
+\varphi_L=\arctan\!\left(\frac{R}{\omega L}\right).
+\label{eq:lp04_rl}
+\end{equation}
+Bei tiefen Frequenzen fällt fast die gesamte Spannung am Widerstand ab.
+Mit steigender Frequenz nimmt der Anteil an der Spule zu und geht gegen eins.
+Die Schaltung wirkt also als Hochpass. Bei $f_\mathrm{g}$ aus \cref{eq:LP04_A3_fg} eilt
+die Spulenspannung der Eingangsspannung um \ang{45} voraus.
+
+\subsubsection*{3.2 Messreihe und Belastung des Generators}
+\Cref{tab:lp04_rl} setzt wie die RC-Rechnung eine ideale Quelle mit
+\SI{10}{\volt} Spitze-Spitze direkt am Filtereingang voraus.
+
+\begin{table}[H]
+\centering
+\caption{RL-Hochpass in der Python-AC-Analyse. Die ersten fünf Frequenzen
+bilden die Messreihe. Für \SI{75}{\kilo\hertz} ist der Vergleich mit der Rechnung gefordert.}
+\label{tab:lp04_rl}
+\begin{tabular}{S[table-format=3.0] S[table-format=1.4] S[table-format=1.3]
+S[table-format=1.3] S[table-format=2.2] S[table-format=1.3]}
+\toprule
+{$f/\si{\kilo\hertz}$} & {$|H_L|$} & {$\hat U_L/\si{\volt}$}
+& {$U_{L,\mathrm{ss}}/\si{\volt}$} & {$\varphi_L/\si{\degree}$} & {$P_R/\si{\watt}$}\\
+\midrule
+1   & 0.1247 & 0.623 & 1.247 & 82.84 & 1.231\\
+5   & 0.5320 & 2.660 & 5.320 & 57.86 & 0.896\\
+10  & 0.7825 & 3.912 & 7.825 & 38.51 & 0.485\\
+50  & 0.9876 & 4.938 & 9.876 & 9.04  & 0.031\\
+100 & 0.9968 & 4.984 & 9.968 & 4.55  & 0.008\\
+\midrule
+75  & 0.9944 & 4.972 & 9.944 & 6.06  & 0.014\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Besonders kritisch ist der erste Messpunkt. Bei \SI{1}{\kilo\hertz} wären
+\begin{equation}
+\hat I=\frac{\SI{5}{\volt}}{\sqrt{R^2+(\omega L)^2}}
+\approx\SI{496}{\milli\ampere},\qquad
+P_R=\frac{\hat I^2}{2}\,R\approx\SI{1.23}{\watt}
+\end{equation}
+zu erwarten. Daher sind vor dem Einschalten die Belastbarkeit von Widerstand
+und Spule sowie der zulässige Generatorstrom zu prüfen. Bei einem
+angenommenen Innenwiderstand von \SI{50}{\ohm} und \SI{10}{\volt}
+Spitze-Spitze im Leerlauf lägen bei dieser Frequenz nur etwa
+\SI{1.68}{\volt} Spitze-Spitze am Filter an. Für den Vergleich zählt die
+tatsächliche Eingangsspannung an CH1.
+
+\TODO{Fünf Messpunkte mit Amplitude und Phase dokumentieren.
+Aufnahmen bei \SI{1}{\kilo\hertz} und \SI{100}{\kilo\hertz} einfügen.}
+
+\clearpage
+\subsubsection*{3.3 Frequenzgang und Vergleich bei \SI{75}{\kilo\hertz}}
+In \cref{fig:lp04_rl} steigt der Betrag unterhalb der Grenzfrequenz
+näherungsweise proportional zur Frequenz. Die positive Phase nähert sich
+mit steigender Frequenz null. Das passt zum Hochpass aus
+\cref{eq:lp04_rl}. Der als Bandpass bezeichnete Beispielplot auf Seite~5
+des Aufgabenblatts zeigt einen anderen Kurvenverlauf.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{bilder/LP04/LP04_RL.pdf}
+\caption{Betrag des Spannungsverhältnisses und Phasenversatz am
+RL-Hochpass. Beide Diagramme der Python-Vorsimulation sind doppelt
+logarithmisch skaliert. Messpunkte stehen noch aus.}
+\label{fig:lp04_rl}
+\end{figure}
+
+Bei \SI{75}{\kilo\hertz} gilt $\omega L\approx\SI{94.248}{\ohm}$. Damit
+ergeben sich aus \cref{eq:lp04_rl}
+\begin{equation}
+\hat U_L=\SI{5}{\volt}\,\frac{\num{94.248}}{\sqrt{10^2+\num{94.248}^2}}
+\approx\SI{4.972}{\volt},\qquad
+\varphi_L=\arctan\!\left(\frac{10}{\num{94.248}}\right)\approx\ang{6.06}.
+\end{equation}
+Der Vergleich mit \cref{tab:lp04_rl} bestätigt beide Rechenwerte innerhalb der
+Rundung. Beim idealen Modell eilt das Ausgangssignal um rund
+\SI{224}{\nano\second} voraus.
+
+\subsubsection*{3.4 Auswertung der Messabweichungen beider Filter}
+Für die Phasenmessung dienen gleichgerichtete Nulldurchgänge im Abstand
+von höchstens einer halben Periode. Mit
+$\Delta t=t_\mathrm{aus}-t_\mathrm{ein}$ folgt
+\begin{equation}
+A_\mathrm{mess}=\frac{U_{\mathrm{aus,ss}}}{U_{\mathrm{ein,ss}}},
+\qquad \varphi_\mathrm{mess}=-360^\circ f\,\Delta t.
+\end{equation}
+Eine negative Zeitdifferenz bedeutet also, dass der Ausgang voreilt.
+Die Abweichungen zur AC-Analyse bei der gemessenen Frequenz sind
+\begin{equation}
+\delta_A=\left(\frac{A_\mathrm{mess}}{|H|}-1\right)\,100\,\%,
+\qquad \Delta\varphi=\varphi_\mathrm{mess}-\arg H .
+\end{equation}
+Bei \SI{100}{\kilo\hertz} entspricht bereits ein Zeitfehler von
+\SI{10}{\nano\second} einer Phasenabweichung von \ang{0.36}.
+Gegenüber den erwarteten \ang{4.55} ist das ein merklicher Anteil.
+Bei tiefen Frequenzen kann der Wicklungswiderstand die Spannung an der
+realen Spule erhöhen und den Phasenvorlauf verringern.
+
+\TODO{RL-Messpunkte in beide Diagramme übernehmen. Abweichungen
+quantifizieren und anhand der Zeitauflösung sowie der Bauteilwerte prüfen.}

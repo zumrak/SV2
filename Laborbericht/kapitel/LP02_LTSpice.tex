@@ -1,0 +1,183 @@
+\section{LP02 -- Schaltungssimulation mit LTspice}
+\subsection{Aufgabe 1 -- Einschalten einer Induktivität}
+
+\subsubsection*{1.1 Gleichstromarbeitspunkt}
+Im stationären Zustand ändert sich der Strom durch die ideale Spule nicht mehr.
+Damit ist $u_L=L\,\mathrm{d}i_L/\mathrm{d}t=0$ und die gesamte Quellenspannung
+fällt an $R=\SI{22}{\ohm}$ ab. Von der Quelle über $R$ und $L$ nach Masse
+fließt rechnerisch $I_\infty=\SI{12}{\volt}/\SI{22}{\ohm}=\SI{545.45}{\milli\ampere}$.
+Der in den Pluspol der Quelle gezählte Strom hat das umgekehrte Vorzeichen.
+
+\TODO{Arbeitspunkt als Text und Bildschirmbild sichern. Stichprobe am Schaltplan ergänzen.}
+
+\subsubsection*{1.2 und 1.3 Stromanstieg und Vergleich mit dem Arbeitspunkt}
+Für den Sprung von null auf $U=\SI{12}{\volt}$ und $i_L(0)=0$ gilt mit
+$L=\SI{100}{\milli\henry}$ eine Zeitkonstante von $\tau=L/R=\SI{4.545}{\milli\second}$.
+Die Spannung $u_L$ wird am oberen Spulenanschluss gegen Masse gezählt.
+\begin{equation}
+ i_L(t)=I_\infty\left(1-\mathrm{e}^{-t/\tau}\right),\qquad
+ u_L(t)=U\,\mathrm{e}^{-t/\tau}.
+ \label{eq:lp02-rl}
+\end{equation}
+Bis zum Ende des Zeitfensters $5\tau=\SI{22.727}{\milli\second}$ steigt
+der Strom nach \cref{eq:lp02-rl} auf \SI{541.78}{\milli\ampere}.
+Zum Gleichstromwert fehlen noch \SI{3.68}{\milli\ampere} bzw. \SI{0.674}{\percent}.
+An der Spule bleiben zu diesem Zeitpunkt \SI{80.86}{\milli\volt}.
+
+\TODO{Beide Verläufe einfügen. Maximalstrom aus dem Plot mit dem DC-Wert vergleichen.}
+
+\subsubsection*{1.4 Induktivität aus dem Stromverlauf}
+Am Schnittpunkt mit dem Pegel $(1-\mathrm{e}^{-1})I_\infty
+=\SI{344.79}{\milli\ampere}$ ist genau eine Zeitkonstante vergangen.
+Der Zeitabstand $\Delta t$ vom Spannungssprung bis zum Schnittpunkt liefert
+$L=R\,\Delta t$. Für den Sollwert von \SI{4.545}{\milli\second} ergibt das
+$\SI{22}{\ohm}\cdot\SI{4.545}{\milli\second}\approx\SI{100}{\milli\henry}$.
+
+\TODO{Cursorbild mit horizontaler Pegellinie, Zeitabstand und daraus berechnetem $L$ ergänzen.}
+
+\subsubsection*{1.5 Induktivität aus der Stromsteigung}
+Der Quotient $u_L/(\mathrm{d}i_L/\mathrm{d}t)$ sollte während des Anstiegs
+konstant sein. Direkt nach einem idealen Sprung ergibt sich
+$\SI{12}{\volt}/(\SI{120}{\ampere\per\second})=\SI{100}{\milli\henry}$.
+Bei der Zählrichtung von \texttt{VL} nach Masse entspricht das dem Ausdruck
+\texttt{V(VL)/d(I(L1))}. Gegen Ende wird die Steigung klein und die numerische
+Ableitung empfindlicher gegenüber Rundungsfehlern.
+
+\TODO{Plot der eigenen Funktion mit einem Wert aus dem Stromanstieg ergänzen.}
+
+\subsubsection*{1.6 Export und Darstellung in Python}
+\IfFileExists{bilder/LP02/LP02_A1_Export.png}{%
+Der Stromverlauf in \cref{fig:lp02-export} stammt aus der tabulatorgetrennten
+Exportdatei. Das Skript rechnet Sekunden in Millisekunden und Ampere in Milliampere um.
+\begin{figure}[H]
+\centering
+\includegraphics[width=.90\linewidth]{bilder/LP02/LP02_A1_Export.png}
+\caption{Spulenstrom aus dem Zeitverlauf in LTspice, dargestellt mit Python.}
+\label{fig:lp02-export}
+\end{figure}
+}{%
+\TODO{Strom und Spannung mit Zeitachse exportieren und den Python-Plot mit
+\texttt{LP02\_Export.py} erzeugen.}}
+
+\clearpage
+\subsection{Aufgabe 2 -- Eingangsbegrenzung mit einer Zenerdiode}
+
+\subsubsection*{2.1 und 2.2 Knoten, Ströme und Leistungen}
+Zwischen \texttt{Uin} und \texttt{Uout} liegt $R_1=\SI{220}{\ohm}$. Von
+\texttt{Uout} nach Masse liegen $C=\SI{10}{\nano\farad}$, die Zenerdiode
+(Kathode am Ausgang) und $R_2=\SI{22}{\kilo\ohm}$ parallel.
+Im DC-Sweep von \SI{1}{\volt} bis \SI{10}{\volt} ist der Kondensatorstrom
+an jedem Arbeitspunkt null. Die Ströme in Richtung Masse erfüllen
+\begin{equation}
+ I_1=\frac{U_\mathrm{in}-U_\mathrm{out}}{R_1}=I_Z+I_2,\qquad
+ I_2=\frac{U_\mathrm{out}}{R_2},\qquad I_Z=-\texttt{I(D1)}.
+ \label{eq:lp02-knoten}
+\end{equation}
+Bei kleinem $I_Z$ folgt der Ausgang dem Spannungsteiler mit
+$U_\mathrm{out}\approx U_\mathrm{in}/1{,}01$. Im Durchbruch nimmt der
+Diodenstrom stark zu. Ein weiterer Anstieg der Eingangsspannung fällt dann
+hauptsächlich an $R_1$ ab. Die Verluste betragen $P_1=R_1 I_1^2$,
+$P_Z=U_\mathrm{out}I_Z$ und $P_2=U_\mathrm{out}^2/R_2$.
+
+\TODO{Drei Diagramme für Spannungen, Ströme und Leistungen einfügen. Kurven und Maxima aus LTspice auswerten.}
+
+\subsubsection*{2.3 Verlustleistung und Bauformen}
+Für eine unabhängige Abschätzung nutzt \texttt{LP02\_Zener.py} die beiden
+Durchbruchterme des Diodenmodells\footnote{%
+\href{https://www.mathworks.com/help/simscape-electrical/ref/spicediode.html}{MathWorks, \emph{SPICE Diode}, Abschnitt \emph{Current-Voltage Equations}.}
+Parameter gemäß Aufgabenblatt LP02, S.~2.}
+bei \SI{27}{\degreeCelsius}. Mit $U_j=U_\mathrm{out}-\SI{0.25}{\ohm}\,I_Z$
+und $x=(U_j-U_B)/(\SI{25.865}{\milli\volt})$ gilt näherungsweise
+\[
+ I_Z\approx \SI{20.245}{\milli\ampere}\,\mathrm{e}^{x/1{,}7}
+       +\SI{1.96}{\milli\ampere}\,\mathrm{e}^{x/15}.
+\]
+Die numerische Lösung mit \cref{eq:lp02-knoten} liefert die Werte in
+\cref{tab:lp02-zener}. Die Verluste wachsen in diesem Modell bis zum oberen
+Ende des Sweeps, weil Ausgangsspannung und Zweigströme monoton steigen.
+
+\begin{table}[H]
+\centering
+\caption{Python-Modellrechnung. $U_{\min}$ gilt für $U_\mathrm{out}=\SI{4.5}{\volt}$,
+die letzten vier Spalten für $U_\mathrm{in}=\SI{10}{\volt}$.}
+\label{tab:lp02-zener}
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+$U_B$/\si{\volt} & $U_{\min}$/\si{\volt} & $U_\mathrm{out}$/\si{\volt} &
+$P_1$/\si{\milli\watt} & $P_Z$/\si{\milli\watt} & $P_2$/\si{\milli\watt}\\
+\midrule
+\num{4.7} & \num{4.84905} & \num{4.709} & \num{127.23} & \num{112.24} & \num{1.01}\\
+\num{5.6} & \num{4.57031} & \num{5.599} & \num{88.03}  & \num{110.58} & \num{1.43}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Bei der Reihe D/CRCW e3 im Standardbetrieb\footnote{%
+\href{https://www.vishay.com/docs/20035/dcrcwe3.pdf}{Vishay, \emph{D/CRCW e3}, Nr.~20035, 14.04.2026, S.~1--2.}
+Die zulässige Schichttemperatur und die Wärmeabfuhr über die Platine sind zu beachten.}
+wähle ich für $R_1$ die Bauform 1206 (\SI{250}{\milli\watt}), da
+0805 mit \SI{125}{\milli\watt} beim ersten Modell knapp zu klein ist.
+Für $R_2$ reicht 0603 (\SI{100}{\milli\watt}). Maßgeblich bleibt das
+Datenblatt der tatsächlich verfügbaren Serie.
+
+\subsubsection*{2.4 und 2.5 Eingangsschwelle beider Modelle}
+Bei einer Ausgangsspannung von \SI{4.5}{\volt} fließt durch die
+\SI{5.6}{\volt}-Variante weniger Strom. Dadurch sinkt der Spannungsabfall
+an $R_1$ und die erforderliche Eingangsspannung um etwa \SI{279}{\milli\volt}.
+Der überlieferte Wert \SI{4.5703}{\volt} ist damit plausibel.
+Die zugehörige Originalschaltung und das Protokoll fehlen.
+
+Für das 4.7-V-Modell liefert die vorhandene Python-Näherung anhand desselben Modellansatzes $U_{\mathrm{in,min}}\approx\SI{4.849}{\volt}$, wenn $U_{\mathrm{out}}=\SI{4.5}{\volt}$ erreicht wird. Dieser Wert ist nicht als LTspice-Logausgabe auszugeben, solange die zugehörige LTspice-Simulation beziehungsweise die .log-Datei nicht vorliegt.
+
+\TODO{Beide Schwellen mit \texttt{.meas} prüfen. Bildschirmbilder und Logausgaben der Modelle 1N750 und 1N750New ergänzen.}
+
+\clearpage
+\subsection{Aufgabe 3 -- RC-Tiefpass im Frequenzbereich}
+\subsubsection*{3.1 bis 3.3 AC-Analyse, Bode-Diagramm und Grenzfrequenz}
+Mit $R=\SI{1}{\kilo\ohm}$ und $C=\SI{100}{\nano\farad}$ ergibt sich für
+die Spannung über dem Kondensator
+\begin{equation}
+ H(\mathrm{j}\omega)=\frac{1}{1+\mathrm{j}\omega RC},\qquad
+ f_g=\frac{1}{2\pi RC}\approx\SI{1.592}{\kilo\hertz}.
+\end{equation}
+Bei $f_g$ beträgt die Ausgangsamplitude für \SI{1}{\volt} Eingangsamplitude
+$\SI{1}{\volt}/\sqrt{2}\approx\SI{0.7071}{\volt}$. Das entspricht einer
+Verstärkung von \SI{-3.010}{\decibel} und einer Phase von \ang{-45}.
+
+\TODO{Bode-Diagramm mit logarithmischen Achsen und Cursor am Grenzpunkt einfügen. Abgelesene Frequenz mit der Rechnung vergleichen.}
+
+\subsection{Aufgabe 4 -- Reihenschwingkreis}
+\subsubsection*{4.1 und 4.2 Resonanz und Impedanzminimum}
+Im Ausgangsfall sind $R=\SI{100}{\ohm}$, $C=\SI{1}{\micro\farad}$
+und $L=\SI{1}{\milli\henry}$ in Reihe geschaltet.
+\begin{equation}
+ |Z|=\sqrt{R^2+\left(\omega L-\frac{1}{\omega C}\right)^2},
+ \qquad f_0=\frac{1}{2\pi\sqrt{LC}}\approx\SI{5.033}{\kilo\hertz}.
+ \label{eq:lp02-res}
+\end{equation}
+Bei $f_0$ heben sich die Blindwiderstände auf. Der Betrag der Impedanz
+erreicht sein Minimum $R$, der Strom sein Maximum. Für die Rechnung und
+die vorbereiteten Schaltungen ist die Eingangsamplitude mit \SI{1}{\volt} gewählt.
+
+\TODO{Doppelt logarithmischen Stromplot von \SI{10}{\hertz} bis \SI{10}{\mega\hertz} einfügen und Maximum prüfen.}
+
+\subsubsection*{4.3 und 4.4 Widerstandsparameter und Vergleich der Kurven}
+Mit \texttt{.param R=200} halbiert sich der berechnete Spitzenstrom von
+\SI{10}{\milli\ampere} auf \SI{5}{\milli\ampere}. Für die Schritte
+\SI{10}{\ohm}, \SI{100}{\ohm} und \SI{1000}{\ohm} folgen entsprechend
+\SI{100}{\milli\ampere}, \SI{10}{\milli\ampere} und \SI{1}{\milli\ampere}.
+Die Resonanzfrequenz bleibt nach \cref{eq:lp02-res} gleich, während die
+Bandbreite zwischen den beiden Halbwertspunkten der Leistung mit
+$B=R/(2\pi L)$ zunimmt. Die kleinste Resistenz liefert also den höchsten
+und schmalsten Verlauf.
+
+\TODO{Einzelplot für \SI{200}{\ohm} und Vergleichsplot mit Schrittlegende einfügen. Farbzuordnung durch Einzelauswahl prüfen.}
+
+\subsubsection*{4.5 Phase der Spulenspannung bei Resonanz}
+Bei $f_0$ ist der Strom in Phase mit der Quelle. Da $u_L=L\,\mathrm{d}i/\mathrm{d}t$
+gilt, eilt die Spulenspannung der Eingangsspannung im eingeschwungenen Zustand
+um \ang{90} voraus. Für $T_0=1/f_0=\SI{198.69}{\micro\second}$ ergibt das
+$\Delta t=T_0/4=\SI{49.67}{\micro\second}$. Ein Zeitfenster von
+\SI{2}{\milli\second} zeigt rund zehn Perioden.
+
+\TODO{Spannungen bei \SI{200}{\ohm} gemeinsam darstellen. Gleichgerichtete Nulldurchgänge auswerten und $\varphi=\ang{360}\,\Delta t/T$ mit Vorzeichen angeben.}
